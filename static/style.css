@@ -1,0 +1,28 @@
+:root { --bg:#0a0a0c; --card:#131316; --line:#2a2a30; --text:#f2f2f5; --muted:#8b8b96; --red:#dc2626; --green:#22c55e; }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+  font-family: Inter, system-ui, sans-serif; display:flex; justify-content:center; padding:24px 14px; }
+.card { width:100%; max-width:560px; background:var(--card); border:1px solid var(--line);
+  border-left:5px solid var(--red); border-radius:24px; padding:24px; height:fit-content; }
+h1 { margin:0 0 4px; font-size:1.6rem; }
+.sub { margin:0 0 18px; color:var(--muted); }
+.add { display:flex; gap:10px; margin-bottom:16px; }
+input[type=text] { flex:1; min-width:0; background:#0c0c0f; color:var(--text); border:1px solid var(--line);
+  border-radius:14px; padding:12px 14px; font-size:1rem; }
+input[type=text]:focus { outline:2px solid var(--red); }
+button { cursor:pointer; font-family:inherit; }
+.add button { background:var(--red); color:#fff; border:0; border-radius:14px; padding:0 22px; font-weight:700; font-size:1rem; }
+.filters { display:flex; gap:8px; margin-bottom:14px; }
+.filters a { color:var(--muted); text-decoration:none; padding:6px 14px; border:1px solid var(--line); border-radius:999px; font-size:.9rem; }
+.filters a.on { background:var(--red); color:#fff; border-color:var(--red); }
+.tasks { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.tasks li { display:flex; align-items:center; gap:10px; background:#0c0c0f; border:1px solid var(--line); border-radius:14px; padding:8px 10px; }
+.tasks li.empty { justify-content:center; color:var(--muted); padding:20px; }
+.tasks .edit { flex:1; min-width:0; }
+.tasks .edit input { width:100%; border:0; background:transparent; padding:6px; }
+.tasks li.done .edit input { text-decoration:line-through; color:var(--muted); }
+.check { width:28px; height:28px; border-radius:50%; border:2px solid var(--muted); background:transparent; color:#fff; font-weight:700; }
+li.done .check { background:var(--green); border-color:var(--green); }
+.del { background:transparent; border:0; color:var(--muted); font-size:1.1rem; padding:6px 8px; }
+.del:hover { color:var(--red); }
+.clear { margin-top:16px; width:100%; background:transparent; color:var(--red); border:1px solid var(--red); border-radius:14px; padding:12px; font-weight:700; }

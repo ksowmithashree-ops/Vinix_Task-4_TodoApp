@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <h1>My To-Do List</h1>
+    <p class="sub">{{ counts.done }} of {{ counts.total }} tasks completed</p>
+
+    <form class="add" action="{{ url_for('add') }}" method="post">
+      <input type="text" name="title" placeholder="Add a new task..." maxlength="120" required autofocus>
+      <button type="submit">Add</button>
+    </form>
+
+    <nav class="filters">
+      <a href="?filter=all" class="{{ 'on' if flt == 'all' }}">All</a>
+      <a href="?filter=active" class="{{ 'on' if flt == 'active' }}">Active</a>
+      <a href="?filter=completed" class="{{ 'on' if flt == 'completed' }}">Completed</a>
+    </nav>
+
+    <ul class="tasks">
+      {% for t in tasks %}
+      <li class="{{ 'done' if t.done }}">
+        <form action="{{ url_for('toggle', task_id=t.id) }}" method="post">
+          <button class="check" title="Toggle done">{{ '✓' if t.done }}</button>
+        </form>
+        <form class="edit" action="{{ url_for('edit', task_id=t.id) }}" method="post">
+          <input type="text" name="title" value="{{ t.title }}" maxlength="120" aria-label="Task title">
+        </form>
+        <form action="{{ url_for('delete', task_id=t.id) }}" method="post">
+          <button class="del" title="Delete">✕</button>
+        </form>
+      </li>
+      {% else %}
+      <li class="empty">No tasks here yet.</li>
+      {% endfor %}
+    </ul>
+
+    {% if counts.done %}
+    <form action="{{ url_for('clear') }}" method="post">
+      <button class="clear">Clear completed</button>
+    </form>
+    {% endif %}
+  </main>
+</body>
+</html>
